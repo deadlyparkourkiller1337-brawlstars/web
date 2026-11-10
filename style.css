@@ -1,0 +1,277 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+.app {
+    display: grid;
+    grid-template-columns: 50px 300px auto;
+    height: 100vh;
+    font-family: "Roboto", sans-serif;
+    transition: grid-template-columns 0.3s ease-in-out;
+}
+
+.app_navbar-hidden {
+    grid-template-columns: 50px 0px auto;
+}
+
+.sidebar {
+    background: purple;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.sidebar__icon {
+    width: 30px;
+    height: 30px;
+    background: black;
+    cursor: pointer;
+}
+
+.navbar {
+    background: gainsboro;
+    display: grid;
+    grid-template-rows: 70px calc(100vh - 70px);
+    overflow: hidden;
+}
+
+.navbar__controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.navbar__controls-input {
+    padding: 6px 8px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    min-width: 0;
+}
+
+.navbar__scroll {
+    overflow-y: auto;
+}
+
+.navbar__month-title {
+    padding: 8px 12px;
+    font-size: 13px;
+    background: #d4d4d4;
+}
+
+.navbar__month-note {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    background: #ddd;
+    border-bottom: 1px solid #c4c4c4;
+    cursor: pointer;
+}
+
+.navbar__month-note:hover {
+    background: #e4e4e4;
+}
+
+.navbar__month-note_active,
+.navbar__month-note_active:hover {
+    background: white;
+    box-shadow: inset 4px 0 0 purple;
+}
+
+.navbar__month-note-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 2px;
+    border-right: 1px solid #c4c4c4;
+}
+
+.navbar__month-note-num {
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.navbar__month-note-day {
+    font-size: 11px;
+    color: #444;
+}
+
+.navbar__month-note-day:last-child {
+    font-size: 9px;
+    margin-top: 2px;
+    color: #666;
+}
+
+.navbar__month-note-description {
+    padding: 8px 10px;
+    font-size: 12px;
+    line-height: 1.35;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.navbar__create {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 6px;
+    background: purple;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.editor {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    background: white;
+    overflow: hidden;
+}
+
+.editor__tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.editor__tools button {
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: white;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.editor__tools button:hover {
+    background: #f0f0f0;
+}
+
+.editor__tools .editor__tools_active {
+    background: purple;
+    border-color: purple;
+    color: white;
+}
+
+.editor__content {
+    padding: 30px 60px;
+    overflow-y: auto;
+}
+
+.editor__content .tiptap {
+    outline: none;
+    max-width: 760px;
+    line-height: 1.6;
+}
+
+.editor__content .tiptap h1 {
+    font-size: 32px;
+    color: #3d2b4f;
+    margin-bottom: 16px;
+}
+
+.editor__content .tiptap h2 {
+    font-size: 24px;
+    margin: 16px 0 10px;
+}
+
+.editor__content .tiptap ul,
+.editor__content .tiptap ol {
+    padding-left: 24px;
+    margin: 8px 0;
+}
+
+.editor__content .tiptap blockquote {
+    margin: 10px 0;
+    padding-left: 14px;
+    border-left: 3px solid purple;
+    color: #555;
+}
+
+.editor__content .tiptap code {
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: #eee;
+    font-size: 14px;
+}
+
+.editor__content .tiptap pre {
+    margin: 10px 0;
+    padding: 12px;
+    border-radius: 8px;
+    background: #2b2b2b;
+    color: #eee;
+    overflow-x: auto;
+}
+
+.editor__content .tiptap pre code {
+    padding: 0;
+    background: none;
+    color: inherit;
+}
+
+.shadow {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.shadow_active {
+    display: flex;
+}
+
+.modal {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 400px;
+    padding: 24px;
+    border-radius: 10px;
+    background: white;
+}
+
+.modal__input {
+    padding: 8px 10px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.modal__textarea {
+    height: 120px;
+    resize: none;
+}
+
+.modal__buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.modal__buttons button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    background: purple;
+    color: white;
+    cursor: pointer;
+}
+
+#btn-close {
+    background: #ccc;
+    color: black;
+}
