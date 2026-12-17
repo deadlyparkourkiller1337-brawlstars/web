@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <title>NotesApp</title>
+</head>
+<body>
+    <div class="app" id="app">
+        <section class="sidebar">
+            <div class="sidebar__icon" id="hide" title="Скрыть/показать список">☰</div>
+            <div class="sidebar__icon" title="Настройки">⚙</div>
+        </section>
+
+        <section class="navbar">
+            <div class="navbar__controls">
+                <div>Сортировка</div>
+                <input class="navbar__controls-input" id="search-input" type="text" placeholder="Поиск заметок">
+                <button class="navbar__controls-btn" id="create-btn">+</button>
+            </div>
+            <div class="navbar__scroll">
+                <div class="navbar__month-title">Все заметки</div>
+                <div class="navbar__month" id="navbar"></div>
+            </div>
+        </section>
+
+        <section class="editor">
+            <div class="editor__navbar">
+                <div class="editor__navbar-left">
+                    <button class="editor__navbar-arrow">&lt;</button>
+                    <button class="editor__navbar-arrow">&gt;</button>
+                </div>
+                <div class="editor__navbar-right">
+                    <button class="editor__navbar-arrow" id="del-btn">Del</button>
+                </div>
+            </div>
+
+            <div class="editor__tools">
+                <button data-tiptap-button="bold">Bold</button>
+                <button data-tiptap-button="italic">Italic</button>
+                <button data-tiptap-button="strike">Strike</button>
+                <button data-tiptap-button="code">Code</button>
+                <button data-tiptap-button="h1">H1</button>
+                <button data-tiptap-button="h2">H2</button>
+                <button data-tiptap-button="bulletList">Bullet List</button>
+                <button data-tiptap-button="orderedList">Ordered List</button>
+                <button data-tiptap-button="blockquote">Blockquote</button>
+                <button data-tiptap-button="codeBlock">Code Block</button>
+            </div>
+
+            <div class="editor__header">
+                <div class="editor__date" id="editor-date"></div>
+                <h1 class="editor__title" id="editor-title" contenteditable="true"></h1>
+            </div>
+
+            <div class="editor__content" id="editor-content"></div>
+        </section>
+    </div>
+
+    <div class="shadow" id="shadow">
+        <form class="form-create">
+            <input id="form-title" class="form-create__title" type="text" placeholder="Заголовок">
+            <textarea id="form-description" class="form-create__description" placeholder="Контент" rows="15"></textarea>
+            <button class="form-create__btn" id="btn-save">Сохранить</button>
+            <button class="form-create__close-btn" id="btn-close">x</button>
+        </form>
+    </div>
+
+    <script type="module" src="./script.js"></script>
+</body>
+</html>

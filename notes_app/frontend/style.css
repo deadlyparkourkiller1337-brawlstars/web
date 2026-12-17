@@ -1,0 +1,283 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.app {
+    display: grid;
+    grid-template-columns: 50px 300px auto;
+    height: 100vh;
+    font-family: "Roboto", "Inter", sans-serif;
+    transition: grid-template-columns 0.3s ease-in-out;
+}
+
+.app_navbar-hidden {
+    grid-template-columns: 50px 0px auto;
+}
+
+.sidebar {
+    background: purple;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.sidebar__icon {
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    color: white;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    user-select: none;
+}
+
+.navbar {
+    background: gainsboro;
+    display: grid;
+    grid-template-rows: 70px calc(100vh - 70px);
+    overflow: hidden;
+}
+
+.navbar__controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    padding: 10px;
+    gap: 10px;
+    align-items: center;
+    border-bottom: 1px solid #b8b5b5;
+    border-right: 1px solid #b8b5b5;
+    font-size: 13px;
+}
+
+.navbar__controls-input {
+    width: 100px;
+    height: 30px;
+    padding: 5px;
+    border: 1px solid #aaa;
+}
+
+.navbar__controls-input:focus-visible {
+    outline: none;
+}
+
+.navbar__controls-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: purple;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.navbar__scroll {
+    overflow-y: auto;
+    border-right: 1px solid #999797;
+}
+
+.navbar__month-title {
+    padding: 10px 20px;
+    background: #b8b8b8;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.navbar__month-note {
+    background: rgb(207, 203, 203);
+    border-bottom: 1px solid #999797;
+    display: grid;
+    grid-template-columns: 75px auto;
+    border-left: 5px solid rgb(207, 203, 203);
+    padding: 12px 10px 12px 0;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.navbar__month-note:hover {
+    cursor: pointer;
+    border-left: 5px solid purple;
+}
+
+.navbar__month-note_active {
+    background: white;
+    border-left: 5px solid purple;
+}
+
+.navbar__month-note-date {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-right: 1px solid #999797;
+    padding: 0 5px;
+}
+
+.navbar__month-note-num {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.navbar__month-note-day {
+    font-size: 11px;
+    color: #444;
+}
+
+.navbar__month-note-description {
+    padding-left: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    font-size: 13px;
+    overflow: hidden;
+}
+
+.editor {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.editor__navbar {
+    height: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    border-bottom: 1px solid #dcdcdc;
+}
+
+.editor__navbar-arrow {
+    padding: 4px 10px;
+    cursor: pointer;
+}
+
+.editor__tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-bottom: 1px solid #dcdcdc;
+}
+
+.editor__tools button {
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+.editor__content {
+    flex: 1;
+    padding: 15px 40px;
+    overflow-y: auto;
+}
+
+.ProseMirror {
+    outline: none;
+    min-height: 300px;
+    line-height: 1.6;
+}
+.ProseMirror ul,
+.ProseMirror ol {
+    padding-left: 25px;
+    margin: 10px 0;
+}
+
+.ProseMirror blockquote {
+    border-left: 3px solid #555;
+    padding-left: 15px;
+    color: #555;
+    font-style: italic;
+    margin: 10px 0;
+}
+
+.ProseMirror pre {
+    background: #222;
+    color: #f8f8f2;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-family: monospace;
+    margin: 10px 0;
+}
+
+.shadow {
+    position: fixed;
+    background: rgba(0, 0, 0, 0.8);
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-create {
+    width: 500px;
+    height: fit-content;
+    background: white;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-radius: 15px;
+    position: relative;
+}
+
+.form-create__title,
+.form-create__description {
+    width: 100%;
+    padding: 10px;
+}
+
+.form-create__btn {
+    padding: 10px;
+    background: purple;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.form-create__close-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: purple;
+    color: white;
+    position: absolute;
+    right: -10px;
+    top: -10px;
+    cursor: pointer;
+}
+.editor__header {
+    padding: 25px 40px 0 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.editor__date {
+    font-size: 13px;
+    color: #888;
+}
+
+.editor__title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #111;
+}
+.editor__title,
+.editor__title:focus,
+.editor__title:focus-visible {
+    outline: none;
+}
